@@ -70,6 +70,6 @@ st.write(thongtin)
 st.subheader("4. Biểu đồ điểm tổng kết")
  
 bieudo = dataframe.set_index("Họ và tên")["Tong_ket"]
-st.bar_chart(bieudo)
+st.barh_chart(bieudo)
  
 st.caption("Người thực hiện: Nguyễn Thị Trà Vy - MSSV: 042308112256")
