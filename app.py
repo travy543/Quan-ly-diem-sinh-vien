@@ -1,5 +1,3 @@
-Python 3.14.11 (tags/v3.14.11:28de0e3, Dec  8 2026, 12:52:58) [MSC v.1944 64 bit (AMD64)] on win32
-Enter "help" below or click "Help" above for more information.
 
 import streamlit as st
 import pandas as pd
