@@ -34,48 +34,42 @@ print("Điểm trung bình của lớp là: ",diemtrungbinh)
 print("Sinh viên cao nhất:", svcaonhat["Họ và tên"], svcaonhat["Tong_ket"])
 print("Sinh viên thấp nhất:", svthapnhat["Họ và tên"], svthapnhat["Tong_ket"])
 print("Số sinh viên đạt:", sosvdat)
-... 
-... plt.figure(figsize=(10, 5))
-... plt.barh(dataframe["Họ và tên"], dataframe["Tong_ket"], color='skyblue')
-... plt.title("Biểu đồ điểm tổng kết của 10 sinh viên")
-... plt.xlabel("Sinh viên")
-... plt.ylabel("Điểm tổng kết")
-... plt.ylim(0, 10)
-... plt.show()
-... 
-... st.subheader("1. Bảng điểm sinh viên")
-... st.dataframe(dataframe, use_container_width=True)
-... diemtrungbinh = dataframe["Tong_ket"].mean()
-... svcaonhat = dataframe.loc[dataframe["Tong_ket"].idxmax()]
-... svthapnhat = dataframe.loc[dataframe["Tong_ket"].idxmin()]
-... sosvdat = (dataframe["Tong_ket"] >= 5).sum()
-... 
-... st.subheader("2. Thống kê kết quả")
-... 
-... cot1, cot2, cot3 = st.columns(3)
-... 
-... cot1.metric("Điểm trung bình", round(diemtrungbinh, 2))
-... cot2.metric("Điểm cao nhất", svcaonhat["Tong_ket"])
-... cot3.metric("Số sinh viên đạt", int(sosvdat))
-... 
-... st.write("Sinh viên có điểm cao nhất:", svcaonhat["Họ và tên"])
-... st.write("Sinh viên có điểm thấp nhất:", svthapnhat["Họ và tên"])
-... 
-... st.subheader("3. Tra cứu điểm sinh viên")
-... 
-... ten_sv = st.selectbox(
-...     "Chọn tên sinh viên:",
-...     dataframe["Họ và tên"]
-... )
-... 
-... thongtin = dataframe[dataframe["Họ và tên"] == ten_sv]
-... st.write(thongtin)
-... 
-... 
-... st.subheader("4. Biểu đồ điểm tổng kết")
-... 
-... bieudo = dataframe.set_index("Họ và tên")["Tong_ket"]
-... st.bar_chart(bieudo)
-... 
-... 
-... st.caption("Người thực hiện: Nguyễn Thị Trà Vy - MSSV: 042308112256")
+
+plt.figure(figsize=(10, 5))
+plt.barh(dataframe["Họ và tên"], dataframe["Tong_ket"], color='skyblue')
+plt.title("Biểu đồ điểm tổng kết của 10 sinh viên")
+plt.xlabel("Sinh viên")
+plt.ylabel("Điểm tổng kết")
+plt.ylim(0, 10)
+plt.show()
+
+st.subheader("1. Bảng điểm sinh viên")
+st.dataframe(dataframe, use_container_width=True)
+diemtrungbinh = dataframe["Tong_ket"].mean()
+svcaonhat = dataframe.loc[dataframe["Tong_ket"].idxmax()]
+svthapnhat = dataframe.loc[dataframe["Tong_ket"].idxmin()]
+sosvdat = (dataframe["Tong_ket"] >= 5).sum()
+
+st.subheader("2. Thống kê kết quả")
+ 
+cot1, cot2, cot3 = st.columns(3)
+
+cot1.metric("Điểm trung bình", round(diemtrungbinh, 2))
+cot2.metric("Điểm cao nhất", svcaonhat["Tong_ket"])
+cot3.metric("Số sinh viên đạt", int(sosvdat))
+ 
+st.write("Sinh viên có điểm cao nhất:", svcaonhat["Họ và tên"])
+st.write("Sinh viên có điểm thấp nhất:", svthapnhat["Họ và tên"])
+
+st.subheader("3. Tra cứu điểm sinh viên")
+
+ten_sv = st.selectbox("Chọn tên sinh viên:", dataframe["Họ và tên"])
+thongtin = dataframe[dataframe["Họ và tên"] == ten_sv]
+st.write(thongtin)
+
+st.subheader("4. Biểu đồ điểm tổng kết")
+ 
+bieudo = dataframe.set_index("Họ và tên")["Tong_ket"]
+st.bar_chart(bieudo)
+ 
+st.caption("Người thực hiện: Nguyễn Thị Trà Vy - MSSV: 042308112256")
