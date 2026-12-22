@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 tieude = ["Họ và tên", "Điểm chuyên cần", "Điểm giữa kỳ", "Điểm cuối kỳ"]
 nguoi1 = ["Lan",8,2,7]
 nguoi2 = ["Hồng",8,9,9]
@@ -35,13 +36,7 @@ print("Sinh viên cao nhất:", svcaonhat["Họ và tên"], svcaonhat["Tong_ket"
 print("Sinh viên thấp nhất:", svthapnhat["Họ và tên"], svthapnhat["Tong_ket"])
 print("Số sinh viên đạt:", sosvdat)
 
-plt.figure(figsize=(10, 5))
-plt.barh(dataframe["Họ và tên"], dataframe["Tong_ket"], color='skyblue')
-plt.title("Biểu đồ điểm tổng kết của 10 sinh viên")
-plt.xlabel("Sinh viên")
-plt.ylabel("Điểm tổng kết")
-plt.ylim(0, 10)
-plt.show()
+
 
 st.subheader("1. Bảng điểm sinh viên")
 st.dataframe(dataframe, use_container_width=True)
