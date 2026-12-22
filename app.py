@@ -62,9 +62,24 @@ ten_sv = st.selectbox("Chọn tên sinh viên:", dataframe["Họ và tên"])
 thongtin = dataframe[dataframe["Họ và tên"] == ten_sv]
 st.write(thongtin)
 
+
 st.subheader("4. Biểu đồ điểm tổng kết")
- 
-bieudo = dataframe.set_index("Họ và tên")["Tong_ket"]
-st.bar_chart(bieudo)
+plt.figure(figsize=(10, 5))
+plt.barh(
+    dataframe["Họ và tên"],
+    dataframe["Tong_ket"],
+    color="cornflowerblue")
+plt.title("Biểu đồ điểm tổng kết của 10 sinh viên")
+plt.xlabel("Điểm tổng kết")
+plt.ylabel("Sinh viên")
+plt.xlim(0, 10)
+
+plt.grid(axis="x", linestyle="--", alpha=0.3)
+plt.gca().invert_yaxis()
+
+plt.tight_layout()
+st.pyplot(plt.gcf())
+plt.close()
+
  
 st.caption("Người thực hiện: Nguyễn Thị Trà Vy - MSSV: 042308112256")
